@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sənin Üçün 🌙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+            width: 85%;
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .magic-icon {
+            font-size: 60px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h2 {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            color: #c084fc;
+        }
+
+        p {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .tap-hint {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #a855f7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="magic-icon" onclick="showSurprise()">✨</div>
+        <h2 id="title">Toxun...</h2>
+        <p id="text">Bu kiçik kod parçası sadəcə sənin üçün yazıldı.</p>
+        <div class="tap-hint">Ekrana toxun</div>
+    </div>
+
+    <script>
+        let step = 0;
+        function showSurprise() {
+            const title = document.getElementById('title');
+            const text = document.getElementById('text');
+            const icon = document.querySelector('.magic-icon');
+
+            if (step === 0) {
+                icon.innerHTML = '🌙';
+                title.innerText = 'Bəzi Şeylər Dəyişmir';
+                text.innerText = 'Dostluq, qaydalar və ya başqa şeylər... Hisslərim hələ də eynidir.';
+                step = 1;
+            } else if (step === 1) {
+                icon.innerHTML = '💖';
+                title.innerText = 'Səni Sevirəm';
+                text.innerText = 'Bunu bilməyini və hər zaman xatırlamağını istədim.';
+                document.querySelector('.tap-hint').style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
